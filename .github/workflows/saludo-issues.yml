@@ -1,0 +1,14 @@
+name: Saludo en Issues
+on:
+  issues:
+    types: [opened]
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crear comentario
+        uses: peter-evans/create-or-update-comment@v3
+        with:
+          issue-number: ${{ github.event.issue.number }}
+          body: |
+            ¡Hola! Gracias por abrir este issue. Lo revisaremos lo antes posible.
